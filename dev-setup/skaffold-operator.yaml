@@ -378,6 +378,7 @@ build:
             - pkg/utils/version
             - pkg/utils/workloadidentity
             - pkg/webhook/authorizer
+            - third_party/k8s.io/component-helpers/apps/daemonset
             - VERSION
         ldflags:
           - '{{.LD_FLAGS}}'
