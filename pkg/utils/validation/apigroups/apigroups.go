@@ -214,6 +214,7 @@ var (
 		"scheduling.k8s.io/v1alpha3/compositepodgroups":                           {VersionRange: versionutils.VersionRange{AddedInVersion: "1.37"}},
 		"scheduling.k8s.io/v1alpha3/podgroups":                                    {VersionRange: versionutils.VersionRange{AddedInVersion: "1.37"}},
 		"scheduling.k8s.io/v1alpha3/workloads":                                    {VersionRange: versionutils.VersionRange{AddedInVersion: "1.37"}},
+		"scheduling.k8s.io/v1beta1/compositepodgroups":                            {VersionRange: versionutils.VersionRange{AddedInVersion: "1.38"}},
 		"scheduling.k8s.io/v1beta1/podgroups":                                     {VersionRange: versionutils.VersionRange{AddedInVersion: "1.37"}},
 		"scheduling.k8s.io/v1beta1/priorityclasses":                               {},
 		"scheduling.k8s.io/v1beta1/workloads":                                     {VersionRange: versionutils.VersionRange{AddedInVersion: "1.37"}},
