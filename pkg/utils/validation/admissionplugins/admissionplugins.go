@@ -39,6 +39,7 @@ var (
 		"AlwaysAdmit":                          {},
 		"AlwaysDeny":                           {},
 		"AlwaysPullImages":                     {},
+		"AuthorizationConditionsEnforcer":      {VersionRange: versionutils.VersionRange{AddedInVersion: "1.38"}},
 		"CertificateApproval":                  {},
 		"CertificateSigning":                   {},
 		"CertificateSubjectRestriction":        {},
