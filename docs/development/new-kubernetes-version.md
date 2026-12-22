@@ -64,10 +64,11 @@ The first group contains tasks specific to the changes in the given Kubernetes r
 
 ## Preparation
 
-Once a new Kubernetes version is released, two issues should be created and assigned according to the [release responsible plan](#kubernetes-release-responsible-plan).
+Once a new Kubernetes version is released, three issues should be created and assigned according to the [release responsible plan](#kubernetes-release-responsible-plan).
 Use the most recent previous issue as a template for the new issue:
-* [☂️-Issue for "Support for Kubernetes v1.xx" ](https://github.com/gardener/gardener/issues?q=sort%3Acreated-desc%20is%3Aissue%20%E2%98%82%EF%B8%8F-Issue%20for%20%22Support%20for%20Kubernetes%20v1.%22%20)
-* [Upgrade `k8s.io/*` to `v0.xx`, `sigs.k8s.io/controller-runtime` to `v0.xx`](https://github.com/gardener/gardener/issues?q=sort%3Acreated-desc%20is%3Aissue%20Upgrade%20%60k8s.io%2F*%60%20to%20%60v0.%60%2C%20%60sigs.k8s.io%2Fcontroller-runtime%60%20to%20%60v0.%60)
+* [☂️-Issue for "Support for Kubernetes v1.xx" ](https://github.com/gardener/gardener/issues?q=sort%3Acreated-desc%20is%3Aissue%20in%3Atitle%20%22%E2%98%82%EF%B8%8F-Issue%20for%20Support%20for%20Kubernetes%22)
+* [Upgrade `k8s.io/*` to `v0.xx`, `sigs.k8s.io/controller-runtime` to `v0.xx`](https://github.com/gardener/gardener/issues?q=sort%3Acreated-desc%20is%3Aissue%20in%3Atitle%20%22Upgrade%20k8s.io%22%20controller-runtime)
+* [☂️ Drop support for Kubernetes version 1.xx](https://github.com/gardener/gardener/issues?q=sort%3Acreated-desc%20is%3Aissue%20in%3Atitle%20%22%E2%98%82%EF%B8%8F%20Drop%20support%20for%20Kubernetes%20version%22)
 
 ## Deriving Release-Specific Tasks
 
