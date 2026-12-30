@@ -780,6 +780,14 @@ func (k *kubeControllerManager) computeCommand(port int32) []string {
 			controllersToDisable.Insert("podgroup-protection-controller")
 			controllersToDisable.Insert("resourcepoolstatusrequest-controller")
 		}
+
+		if versionutils.ConstraintK8sGreaterEqual138.Check(k.values.TargetVersion) {
+			controllersToDisable.Insert(
+				"evictionrequest-controller",
+				"imperative-eviction-responder-controller",
+				"service-serving-signer-controller",
+			)
+		}
 	}
 
 	command = append(command,

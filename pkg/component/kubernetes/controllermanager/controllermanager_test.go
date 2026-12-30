@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"slices"
 	"strings"
 	"time"
 
@@ -709,6 +710,9 @@ namespace: kube-system
 
 			Entry("w/o config for Kubernetes < 1.33", emptyConfig, false, controllerWorkers, version),
 			Entry("w/o config for Kubernetes >= 1.33", emptyConfig, false, controllerWorkers, "1.33.0"),
+			Entry("w/o config for Kubernetes >= 1.34", emptyConfig, false, controllerWorkers, "1.34.0"),
+			Entry("w/o config for Kubernetes >= 1.36", emptyConfig, false, controllerWorkers, "1.36.0"),
+			Entry("w/o config for Kubernetes >= 1.38", emptyConfig, false, controllerWorkers, "1.38.0"),
 			Entry("with scale-down disabled", emptyConfig, true, controllerWorkers, version),
 			Entry("with non-default autoscaler config", configWithAutoscalerConfig, false, controllerWorkers, version),
 			Entry("with feature flags", configWithFeatureFlags, false, controllerWorkers, version),
@@ -1170,42 +1174,53 @@ func commandForKubernetesVersion(
 			command = append(command, fmt.Sprintf("--concurrent-statefulset-syncs=%d", *v))
 		}
 	} else {
-		controllers = append(controllers,
+		disabledControllers := []string{
 			"-attachdetach",
-		)
-
-		controllers = append(controllers, "-device-taint-eviction-controller")
-
-		if versionutils.ConstraintK8sGreaterEqual134.Check(version) {
-			controllers = append(controllers, "-podcertificaterequest-cleaner-controller")
-		}
-
-		controllers = append(controllers,
+			"-device-taint-eviction-controller",
 			"-endpoint",
 			"-ephemeral-volume",
-		)
-
-		if controllerWorkers.Namespace != nil && *controllerWorkers.Namespace == 0 {
-			controllers = append(controllers, "-namespace")
-		}
-
-		controllers = append(controllers,
 			"-nodeipam",
 			"-nodelifecycle",
 			"-persistentvolume-binder",
 			"-persistentvolume-expander",
 			"-pv-protection",
-		)
+			"-ttl",
+		}
+
+		if versionutils.ConstraintK8sGreaterEqual134.Check(version) {
+			disabledControllers = append(disabledControllers, "-podcertificaterequest-cleaner-controller")
+		}
+
+		if versionutils.ConstraintK8sGreaterEqual136.Check(version) {
+			disabledControllers = append(disabledControllers,
+				"-podgroup-protection-controller",
+				"-resourcepoolstatusrequest-controller",
+			)
+		}
+
+		if versionutils.ConstraintK8sGreaterEqual138.Check(version) {
+			disabledControllers = append(disabledControllers,
+				"-evictionrequest-controller",
+				"-imperative-eviction-responder-controller",
+				"-service-serving-signer-controller",
+			)
+		}
+
+		if controllerWorkers.Namespace != nil && *controllerWorkers.Namespace == 0 {
+			disabledControllers = append(disabledControllers, "-namespace")
+		}
 
 		if controllerWorkers.ResourceQuota != nil && *controllerWorkers.ResourceQuota == 0 {
-			controllers = append(controllers, "-resourcequota")
+			disabledControllers = append(disabledControllers, "-resourcequota")
 		}
 
 		if controllerWorkers.ServiceAccountToken != nil && *controllerWorkers.ServiceAccountToken == 0 {
-			controllers = append(controllers, "-serviceaccount-token")
+			disabledControllers = append(disabledControllers, "-serviceaccount-token")
 		}
 
-		controllers = append(controllers, "-ttl")
+		// The controllers to disable are sorted by name in the command.
+		slices.Sort(disabledControllers)
+		controllers = append(controllers, disabledControllers...)
 	}
 
 	command = append(command,
